@@ -1,9 +1,10 @@
 <div class="container my-5">
+    <!-- Fila 1: Saludo y Cerrar sesión -->
     <div class="row align-items-center mb-4">
         <div class="col">
             <h2>Panel de Administración — Travesía Argentina</h2>
         </div>
-        <div class="col-auto">
+        <div class="col-auto text-end">
             <span class="me-3">Hola <strong>{{ usuario }}</strong>!</span>
             <a href="/admin/login/logout" class="btn btn-sm btn-danger">
                 Cerrar sesión <i class="fa-solid fa-right-from-bracket"></i>
@@ -11,7 +12,46 @@
         </div>
     </div>
 
-    <div class="alert alert-success" role="alert">
-        Iniciaste sesión correctamente. Acá vas a administrar las novedades y paquetes de Travesía Argentina en el Módulo 5.
+    <!-- Fila 2: Título del listado y botón Nuevo -->
+    <div class="row align-items-center mb-3">
+        <div class="col-7">
+            <h3>Listado de Novedades / Packs</h3>
+        </div>
+        <div class="col-5 text-end">
+            <a href="#" class="btn btn-success">
+                <i class="fa-solid fa-plus"></i> Nuevo
+            </a>
+        </div>
+    </div>
+
+    <!-- Fila 3: Tabla de registros -->
+    <div class="row">
+        <div class="col">
+            <table class="table table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Título</th>
+                        <th scope="col" class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each novedades}}
+                    <tr>
+                        <th scope="row">{{id}}</th>
+                        <td>{{titulo}}</td>
+                        <td class="text-center">
+                            <a href="#" title="Editar" class="btn btn-sm btn-secondary">
+                                <i class="fa-solid fa-pencil"></i>
+                            </a>
+                            <a href="/admin/novedades/eliminar/{{id}}" title="Eliminar" class="btn btn-sm btn-secondary">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

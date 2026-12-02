@@ -2,13 +2,17 @@ var express = require('express');
 var router = express.Router();
 var nodemailer = require('nodemailer');
 var pool = require('../models/bd');
+var novedadesModel = require('../models/novedadesModel');
 
 /* Página de inicio */
-router.get('/', function(req, res, next) {
-  // Descomentar estas 2 líneas (y agregar async antes de function) para probar la BD:
-  // var datos = await pool.query('SELECT * FROM empleados');
-  // console.log(datos);
-  res.render('index', { title: 'Travesía Argentina' });
+router.get('/', async function(req, res, next) {
+  var novedades = await novedadesModel.getNovedades();
+  novedades = novedades.splice(0, 5);
+
+  res.render('index', {
+    title: 'Travesía Argentina',
+    novedades
+  });
 });
 
 /* Secciones principales */
