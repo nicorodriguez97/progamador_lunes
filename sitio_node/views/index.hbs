@@ -1,102 +1,139 @@
-<!-- HERO/CARRUSEL -->
+<!-- Carrusel principal (Hero) -->
 <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
-    
-    <!-- Carrusel de imágenes -->
-    <div class="carousel-inner">
-        <div class="carousel-item active slide-1"></div>
-        <div class="carousel-item slide-2"></div>
-        <div class="carousel-item slide-3"></div>
-        <div class="carousel-item slide-4"></div>
-    </div>
-
     <div class="carousel-indicators">
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
     </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active position-relative">
+            <img src="/images/hero/1.jpg" class="d-block w-100" alt="Bariloche" style="max-height: 550px; object-fit: cover;">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+            <div class="carousel-caption d-none d-md-block">
+                <h5 class="fw-bold fs-2">Bariloche y la Patagonia</h5>
+                <p class="fs-5">Naturaleza, lagos, montañas y una gastronomía inolvidable.</p>
+            </div>
+        </div>
+        <div class="carousel-item position-relative">
+            <img src="/images/hero/2.jpg" class="d-block w-100" alt="Ushuaia" style="max-height: 550px; object-fit: cover;">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+            <div class="carousel-caption d-none d-md-block">
+                <h5 class="fw-bold fs-2">Ushuaia - Fin del Mundo</h5>
+                <p class="fs-5">Navegá el Canal Beagle y descubrí paisajes indómitos.</p>
+            </div>
+        </div>
+        <div class="carousel-item position-relative">
+            <img src="/images/hero/3.jpg" class="d-block w-100" alt="Iguazú" style="max-height: 550px; object-fit: cover;">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+            <div class="carousel-caption d-none d-md-block">
+                <h5 class="fw-bold fs-2">Cataratas del Iguazú</h5>
+                <p class="fs-5">Una de las siete maravillas naturales del mundo en Misiones.</p>
+            </div>
+        </div>
+        <div class="carousel-item position-relative">
+            <img src="/images/hero/4.jpg" class="d-block w-100" alt="Mendoza" style="max-height: 550px; object-fit: cover;">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+            <div class="carousel-caption d-none d-md-block">
+                <h5 class="fw-bold fs-2">Mendoza - Tierra del Sol y del Vino</h5>
+                <p class="fs-5">Bodegas, Cordillera de los Andes y aventura al aire libre.</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+    </button>
 </div>
 
-<!-- NOVEDADES (MYSQL) -->
-<div id="novedades" class="container my-5">
+<!-- Novedades dinámicas del Panel Admin -->
+<div class="container my-5">
+    <div class="row text-center mb-4">
+        <div class="col">
+            <h2 class="fw-bold">Novedades</h2>
+            <p class="text-muted">Enterate de lo último sobre destinos, excursiones y eventos en Argentina</p>
+        </div>
+    </div>
+
     <div class="row">
-        <div class="col-12">
-            <h2 class="text-center mb-4">Novedades</h2>
-        </div>
-        <div class="col-md-8 offset-md-2">
-            <div class="list-group shadow-sm">
-                {{#each novedades}}
-                <a href="javascript:void(0);" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3"
-                   data-bs-toggle="modal" data-bs-target="#modal{{id}}">
-                    <div>
-                        <h5 class="mb-1">{{titulo}}</h5>
-                        <small class="text-muted">{{subtitulo}}</small>
-                    </div>
-                    <span class="badge bg-primary rounded-pill ms-3">Ver más</span>
-                </a>
-                {{/each}}
-            </div>
-        </div>
-    </div>
-
-    {{#each novedades}}
-  
-    <div class="modal fade" id="modal{{id}}" tabindex="-1" aria-labelledby="modalLabel{{id}}" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalLabel{{id}}">{{titulo}}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        {{#each novedades}}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <span class="badge bg-primary mb-2">Última noticia</span>
+                    <h4 class="card-title fw-bold">{{titulo}}</h4>
+                    <h6 class="card-subtitle mb-3 text-muted">{{subtitulo}}</h6>
+                    <p class="card-text text-secondary">{{cuerpo}}</p>
                 </div>
-                <div class="modal-body">
-                    <h6 class="text-primary mb-3">{{subtitulo}}</h6>
-                    <p>{{cuerpo}}</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                <div class="card-footer bg-white border-0 px-4 pb-4">
+                    <a href="/contacto" class="btn btn-primary btn-sm">Ver más</a>
                 </div>
             </div>
         </div>
+        {{/each}}
+        {{#unless novedades}}
+        <div class="col-12 text-center py-4">
+            <p class="text-muted">No hay novedades publicadas en este momento.</p>
+        </div>
+        {{/unless}}
     </div>
-    {{/each}}
 </div>
 
-<!-- OFERTAS -->
-<div id="paquetes" class="container my-5">
-    <div class="row g-4">
-        <div class="col-12">
-            <h2 class="text-center mb-4">Ofertas Especiales</h2>
+<!-- Ofertas Especiales -->
+<div class="container my-5">
+    <div class="row text-center mb-4">
+        <div class="col">
+            <h2 class="fw-bold">Ofertas Especiales</h2>
+            <p class="text-muted">Promociones imperdibles por tiempo limitado</p>
         </div>
-        <!-- Tarjeta 1 -->
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <img src="https://dummyimage.com/600x400/000/fff" class="card-img-top" alt="...">
-                <div class="card-body">
-                    <h5 class="card-title">Oferta 1</h5>
-                    <p class="card-text">Some quick example text to build on the card title.</p>
-                    <a href="#" class="btn btn-primary">Ver más</a>
+    </div>
+
+    <div class="row">
+        <!-- Oferta 1 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <img src="/images/1.jpg" class="card-img-top" alt="Escapada a Bariloche" style="height: 220px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Escapada a Bariloche</h5>
+                    <p class="card-text text-secondary flex-grow-1">4 días y 3 noches con hotel céntrico, desayuno incluido y excursión al Circuito Chico.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <span class="text-success fw-bold fs-5">¡15% OFF!</span>
+                        <a href="/contacto" class="btn btn-primary">Ver más</a>
+                    </div>
                 </div>
             </div>
         </div>
-        <!-- Tarjeta 2 -->
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <img src="https://dummyimage.com/600x400/000/fff" class="card-img-top" alt="...">
-                <div class="card-body">
-                    <h5 class="card-title">Oferta 2</h5>
-                    <p class="card-text">Some quick example text to build on the card title.</p>
-                    <a href="#" class="btn btn-primary">Ver más</a>
+
+        <!-- Oferta 2 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <img src="/images/3.jpg" class="card-img-top" alt="Aventura en Iguazú" style="height: 220px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Aventura en Iguazú</h5>
+                    <p class="card-text text-secondary flex-grow-1">3 días y 2 noches con traslados, visita a las Cataratas lado argentino y paseo náutico.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <span class="text-success fw-bold fs-5">¡20% OFF!</span>
+                        <a href="/contacto" class="btn btn-primary">Ver más</a>
+                    </div>
                 </div>
             </div>
         </div>
-        <!-- Tarjeta 3 -->
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <img src="https://dummyimage.com/600x400/000/fff" class="card-img-top" alt="...">
-                <div class="card-body">
-                    <h5 class="card-title">Oferta 3</h5>
-                    <p class="card-text">Some quick example text to build on the card title.</p>
-                    <a href="#" class="btn btn-primary">Ver más</a>
+
+        <!-- Oferta 3 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <img src="/images/4.jpg" class="card-img-top" alt="Mendoza y sus vinos" style="height: 220px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Mendoza y sus vinos</h5>
+                    <p class="card-text text-secondary flex-grow-1">4 días y 3 noches en posada regional con recorrido guiado por dos bodegas y almuerzo.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <span class="text-success fw-bold fs-5">¡10% OFF!</span>
+                        <a href="/contacto" class="btn btn-primary">Ver más</a>
+                    </div>
                 </div>
             </div>
         </div>

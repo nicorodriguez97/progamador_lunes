@@ -12,15 +12,23 @@
         </div>
     </div>
 
-    <!-- Fila 2: Título del listado y botón Nuevo -->
+    <!-- Fila 2: Título del listado, botón Nuevo y Buscador -->
     <div class="row align-items-center mb-3">
-        <div class="col-7">
+        <div class="col-md-6">
             <h3>Listado de Novedades / Packs</h3>
         </div>
-        <div class="col-5 text-end">
-            <a href="#" class="btn btn-success">
+        <div class="col-md-2 text-end">
+            <a href="/admin/novedades/agregar" class="btn btn-success">
                 <i class="fa-solid fa-plus"></i> Nuevo
             </a>
+        </div>
+        <div class="col-md-4">
+            <form class="d-flex" role="search" action="/admin/novedades" method="get">
+                <input class="form-control me-2" type="search" placeholder="Buscar..." aria-label="Search" name="q" {{#if q}} value="{{q}}" {{/if}}>
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
         </div>
     </div>
 
@@ -41,7 +49,7 @@
                         <th scope="row">{{id}}</th>
                         <td>{{titulo}}</td>
                         <td class="text-center">
-                            <a href="#" title="Editar" class="btn btn-sm btn-secondary">
+                            <a href="/admin/novedades/modificar/{{id}}" title="Editar" class="btn btn-sm btn-secondary">
                                 <i class="fa-solid fa-pencil"></i>
                             </a>
                             <a href="/admin/novedades/eliminar/{{id}}" title="Eliminar" class="btn btn-sm btn-secondary">
@@ -52,6 +60,12 @@
                     {{/each}}
                 </tbody>
             </table>
+
+            {{#if is_search}}
+                {{#unless novedades.length}}
+                    <p class="mt-3">No se encontraron resultados para "<strong>{{q}}</strong>"</p>
+                {{/unless}}
+            {{/if}}
         </div>
     </div>
 </div>
